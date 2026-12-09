@@ -54,7 +54,7 @@
 </div>
 <div class="sheet">
   <div class="hd"><div class="badge">A1–A2</div>
-    <div><h2>K1 (As A-1 &amp; A-2) + B1A (As A, Grid 1–2)</h2><p>Lt.1 · ±0,00 s.d. +4,00 m · data: KEL. 3 - TRIFECTA TOWER - EKREK UTS - REVISI TULANGAN MC.xlsx › 2B-DATA STRUKTUR</p></div></div>
+    <div><h2>K1 (As A-1 &amp; A-2) + B1A (As A, Grid 1–2)</h2><p>Lt.1 · ±0,00 s.d. +4,00 m</p></div></div>
   <div class="grid">
     <div class="card"><small>Mutu beton</small><b>f'c 35 MPa</b></div>
     <div class="card"><small>Mutu baja</small><b>fy 420 MPa</b><span>BjTS 420 (ulir)</span></div>
@@ -64,8 +64,6 @@
     <div class="card bl"><small>Sengkang balok</small><b>D13-100/150</b><span>3 kaki sepanjang 2100 mm / lapangan</span></div>
   </div>
   <button class="btn dark" onclick="startAR()">&#x2B22; Lihat di Ruangan Anda (AR)</button>
-  <a class="btn light" href="ar-marker.html">&#x1F4F7; Mode Marker (AR.js · marker HIRO)</a>
-  <a class="btn light" href="marker.html">&#x1F5A8; Buka / cetak marker HIRO</a>
   <div id="msg"></div>
   <details><summary>Lihat detail lengkap</summary>
     <table>
@@ -86,7 +84,6 @@
       <tr><td>Jumlah sengkang dimodelkan</td><td>33 hoop per kolom, 69 sengkang balok</td></tr>
     </table>
   </details>
-  <p class="note">Beton ditampilkan transparan agar tulangan terlihat. Model = 1 tingkat (±0,00 – +4,00 m): kolom menerus ke atas &amp; ke pile cap, tulangan balok menembus kolom As A-2 ke bentang berikut (dipotong untuk visualisasi). Tombol chip menyembunyikan/menampilkan kelompok objek.</p>
 </div>
 <script>
 const mv = document.getElementById('mv');
@@ -113,7 +110,7 @@ function startAR(){
   const msg = document.getElementById('msg');
   if (mv.canActivateAR){ mv.activateAR(); return; }
   msg.style.display = 'block';
-  msg.innerHTML = 'AR permukaan belum didukung di perangkat/browser ini (umumnya laptop). Buka halaman ini di HP: <b>Android → Chrome</b> (ARCore/Google Play Services for AR) atau <b>iPhone → Safari</b>. Alternatif: <a href="ar-marker.html">Mode Marker</a>.';
+  msg.innerHTML = 'AR permukaan belum didukung di perangkat/browser ini (umumnya laptop). Buka halaman ini di HP: <b>Android → Chrome</b> (ARCore/Google Play Services for AR) atau <b>iPhone → Safari</b>.';
 }
 mv.addEventListener('ar-status', e => {
   if (e.detail.status === 'failed'){ const m = document.getElementById('msg'); m.style.display='block'; m.textContent='Sesi AR gagal dimulai. Pastikan izin kamera diberikan dan halaman dibuka lewat HTTPS (GitHub Pages).'; }
