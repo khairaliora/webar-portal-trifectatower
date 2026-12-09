@@ -1,0 +1,67 @@
+{
+  "proyeksi": {
+    "kolom": [
+      "As A-1",
+      "As A-2"
+    ],
+    "balok": "As A, Grid 1–2 (B1 tipe B1A)",
+    "lantai": "Lt.1 (±0,00 – +4,00 m)"
+  },
+  "sumber": {
+    "file": "KEL. 3 - TRIFECTA TOWER - EKREK UTS - REVISI TULANGAN MC.xlsx",
+    "sheet": "2B-DATA STRUKTUR",
+    "fallback_keys": []
+  },
+  "data": {
+    "fy": 420,
+    "fc": 35,
+    "cover": 40,
+    "H": 4000,
+    "kolom": {
+      "b": 700,
+      "db": 25,
+      "ns": 4,
+      "nt": 12,
+      "dh": 16,
+      "k": 4,
+      "hb": 650,
+      "lu": 3350,
+      "lo": 700,
+      "sLo": 100,
+      "sL": 150,
+      "ls": 850
+    },
+    "balok": {
+      "bw": 350,
+      "h": 650,
+      "L": 9000,
+      "c1": 700,
+      "ln": 8300,
+      "db": 25,
+      "ds": 13,
+      "nTT": 7,
+      "nB": 4,
+      "nTL": 2,
+      "nS": 2,
+      "dS": 13,
+      "kT": 3,
+      "sT": 100,
+      "sL": 150,
+      "Lt": 2100,
+      "lsT": 1100,
+      "lsB": 850,
+      "Le": 2800
+    }
+  },
+  "model": {
+    "scale": 0.05,
+    "lebar_model_m": 0.64,
+    "x_hook": -256.5,
+    "hoop_count": 33,
+    "beam_stirrups": 69,
+    "lay1": 5,
+    "lay2": 2,
+    "zf": 1250.0,
+    "xd": -1050.0
+  }
+}

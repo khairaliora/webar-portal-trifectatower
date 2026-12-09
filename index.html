@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WebAR Portal K1–B1–K1 · As A (1–2) · Trifecta Tower</title>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+  :root{--ink:#1a1a2e;--red:#e0532a;--blue:#1f6bf2;--grey:#9aa0a6;--bg:#f2f3f5}
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  .stage{position:relative;height:62vh;min-height:380px}
+  model-viewer{width:100%;height:100%;background:linear-gradient(#eef0f3,#e3e6ea);--poster-color:transparent}
+  .title{position:absolute;left:14px;top:14px;background:var(--ink);color:#fff;border-radius:18px;padding:10px 16px;z-index:5;max-width:75%}
+  .title b{font-size:17px;display:block} .title span{font-size:12.5px;opacity:.85}
+  .reset{position:absolute;right:14px;top:14px;width:46px;height:46px;border-radius:14px;border:0;background:#fff;font-size:20px;z-index:5;box-shadow:0 2px 8px #0002}
+  .chips{position:absolute;left:12px;top:84px;display:flex;gap:8px;flex-wrap:wrap;z-index:5}
+  .chip{border:0;border-radius:999px;background:#fff;padding:8px 13px;font-size:13.5px;font-weight:600;box-shadow:0 1px 5px #0002;cursor:pointer}
+  .chip i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+  .chip.off{opacity:.4;text-decoration:line-through}
+  .sheet{background:#fff;border-radius:22px 22px 0 0;margin-top:-18px;position:relative;padding:18px 16px 28px;box-shadow:0 -4px 16px #0001}
+  .hd{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+  .badge{background:var(--ink);color:#fff;border-radius:14px;padding:12px 12px;font-weight:800;font-size:16px}
+  .hd h2{margin:0;font-size:19px} .hd p{margin:2px 0 0;color:#555;font-size:13.5px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+  .card{border:1px solid #e3e3e3;border-radius:14px;padding:11px 12px}
+  .card small{letter-spacing:.06em;color:#666;font-size:11px;text-transform:uppercase}
+  .card b{display:block;font-size:17px;margin-top:3px} .card span{font-size:12.5px;color:#555}
+  .card.r{border-left:5px solid var(--red)} .card.bl{border-left:5px solid var(--blue)}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border-radius:14px;padding:15px;font-size:16.5px;font-weight:700;border:0;margin-top:10px;cursor:pointer;text-decoration:none}
+  .btn.dark{background:var(--ink);color:#fff} .btn.light{background:#fff;color:var(--ink);border:1.5px solid #d6d6d6}
+  .note{font-size:12.5px;color:#666;margin-top:10px;line-height:1.5}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px} td,th{border-bottom:1px solid #eee;padding:6px 4px;text-align:left;vertical-align:top}
+  details summary{cursor:pointer;font-weight:700;margin-top:14px}
+  #msg{display:none;background:#fff4e5;border:1px solid #ffd59e;border-radius:12px;padding:10px;font-size:13px;margin-top:10px}
+  button[slot=ar-button]{display:none}
+</style>
+</head>
+<body>
+<div class="stage">
+  <model-viewer id="mv" src="portal_A1-A2.glb" alt="Portal 2 kolom K1 + balok B1A As A grid 1-2"
+      ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor"
+      camera-controls touch-action="pan-y" shadow-intensity="0.6" exposure="1.05"
+      camera-orbit="25deg 72deg auto" interaction-prompt="auto">
+    <button slot="ar-button"></button>
+  </model-viewer>
+  <div class="title"><b>Portal K1 – B1 – K1 · As A (1–2)</b><span>Visualisasi 3D &amp; AR Beton Bertulang · Trifecta Tower</span></div>
+  <button class="reset" title="Reset kamera" onclick="resetCam()">⟲</button>
+  <div class="chips">
+    <button class="chip" data-g="Beton"><i style="background:var(--grey)"></i>Beton</button>
+    <button class="chip" data-g="Tulangan_Utama"><i style="background:var(--red)"></i>Tulangan Utama</button>
+    <button class="chip" data-g="Sengkang"><i style="background:var(--blue)"></i>Sengkang</button>
+    <button class="chip" data-g="Label"><i style="background:#fff;border:2px solid var(--ink)"></i>Label</button>
+  </div>
+</div>
+<div class="sheet">
+  <div class="hd"><div class="badge">A1–A2</div>
+    <div><h2>K1 (As A-1 &amp; A-2) + B1A (As A, Grid 1–2)</h2><p>Lt.1 · ±0,00 s.d. +4,00 m · data: KEL. 3 - TRIFECTA TOWER - EKREK UTS - REVISI TULANGAN MC.xlsx › 2B-DATA STRUKTUR</p></div></div>
+  <div class="grid">
+    <div class="card"><small>Mutu beton</small><b>f'c 35 MPa</b></div>
+    <div class="card"><small>Mutu baja</small><b>fy 420 MPa</b><span>BjTS 420 (ulir)</span></div>
+    <div class="card r"><small>Kolom K1 700×700</small><b>12-D25</b><span>As = 5.890 mm² · ρ = 1,20%</span></div>
+    <div class="card bl"><small>Hoop kolom</small><b>D16-100/150</b><span>zona lo 700 mm / lapangan</span></div>
+    <div class="card r"><small>Balok B1A 350×650</small><b>7D25 / 4D25</b><span>tumpuan atas / bawah · lap. 2D25 / 4D25</span></div>
+    <div class="card bl"><small>Sengkang balok</small><b>D13-100/150</b><span>3 kaki sepanjang 2100 mm / lapangan</span></div>
+  </div>
+  <button class="btn dark" onclick="startAR()">&#x2B22; Lihat di Ruangan Anda (AR)</button>
+  <a class="btn light" href="ar-marker.html">&#x1F4F7; Mode Marker (AR.js · marker HIRO)</a>
+  <a class="btn light" href="marker.html">&#x1F5A8; Buka / cetak marker HIRO</a>
+  <div id="msg"></div>
+  <details><summary>Lihat detail lengkap</summary>
+    <table>
+      <tr><th>Item</th><th>Nilai (dari Excel)</th></tr>
+      <tr><td>Proyeksi As</td><td>Kolom K1 di As A-1 & As A-2; Balok B1 (tipe B1A) di As A antara Grid 1–2; Lt.1</td></tr>
+      <tr><td>Tinggi tingkat H</td><td>4000 mm</td></tr>
+      <tr><td>Selimut beton</td><td>40 mm (ke sengkang)</td></tr>
+      <tr><td>K1 penampang</td><td>700 × 700 mm</td></tr>
+      <tr><td>K1 tulangan utama</td><td>12 D25 (4 per sisi), As = 5890 mm², ρ = 1.20%</td></tr>
+      <tr><td>K1 hoop/crosstie</td><td>D16-100 sepanjang lo = 700 mm (atas & bawah, joint, lewatan) / D16-150 lapangan; 4 kaki per arah</td></tr>
+      <tr><td>K1 lewatan</td><td>ls = 850 mm di ½ tinggi tengah (lu = 3350 mm)</td></tr>
+      <tr><td>B1A penampang</td><td>350 × 650 mm, L = 9000 mm (as-as), ln = 8300 mm</td></tr>
+      <tr><td>B1A tumpuan</td><td>atas 7 D25 (5 lapis 1 + 2 lapis 2) / bawah 4 D25</td></tr>
+      <tr><td>B1A lapangan</td><td>atas 2 D25 / bawah 4 D25; pinggang 2 D13</td></tr>
+      <tr><td>B1A tul. tambahan atas</td><td>2800 mm dari muka kolom (ln/3)</td></tr>
+      <tr><td>B1A sengkang</td><td>D13-100 (3 kaki) sepanjang 2100 mm dari muka kolom / D13-150 lapangan</td></tr>
+      <tr><td>B1A sambungan</td><td>ls atas 1100 mm, ls bawah 850 mm; kait 90° (12d) ke kolom tepi As A-1</td></tr>
+      <tr><td>Jumlah sengkang dimodelkan</td><td>33 hoop per kolom, 69 sengkang balok</td></tr>
+    </table>
+  </details>
+  <p class="note">Beton ditampilkan transparan agar tulangan terlihat. Model = 1 tingkat (±0,00 – +4,00 m): kolom menerus ke atas &amp; ke pile cap, tulangan balok menembus kolom As A-2 ke bentang berikut (dipotong untuk visualisasi). Tombol chip menyembunyikan/menampilkan kelompok objek.</p>
+</div>
+<script>
+const mv = document.getElementById('mv');
+const state = {Beton:true, Tulangan_Utama:true, Sengkang:true, Label:true};
+const base = {};
+mv.addEventListener('load', () => {
+  for (const m of mv.model.materials) base[m.name] = m.pbrMetallicRoughness.baseColorFactor.slice();
+});
+function setGroup(g, on){
+  for (const m of mv.model.materials){
+    const hit = (g === 'Label') ? (m.name.startsWith('Label') || m.name === 'Dimensi') : m.name === g;
+    if (!hit) continue;
+    const c = base[m.name].slice();
+    if (!on){ m.setAlphaMode('BLEND'); c[3] = 0; }
+    else if (m.name !== 'Beton' && !m.name.startsWith('Label')) m.setAlphaMode('OPAQUE');
+    m.pbrMetallicRoughness.setBaseColorFactor(c);
+  }
+}
+document.querySelectorAll('.chip').forEach(b => b.onclick = () => {
+  const g = b.dataset.g; state[g] = !state[g]; b.classList.toggle('off', !state[g]); setGroup(g, state[g]);
+});
+function resetCam(){ mv.cameraOrbit = '25deg 72deg auto'; mv.cameraTarget = 'auto auto auto'; mv.fieldOfView = 'auto'; }
+function startAR(){
+  const msg = document.getElementById('msg');
+  if (mv.canActivateAR){ mv.activateAR(); return; }
+  msg.style.display = 'block';
+  msg.innerHTML = 'AR permukaan belum didukung di perangkat/browser ini (umumnya laptop). Buka halaman ini di HP: <b>Android → Chrome</b> (ARCore/Google Play Services for AR) atau <b>iPhone → Safari</b>. Alternatif: <a href="ar-marker.html">Mode Marker</a>.';
+}
+mv.addEventListener('ar-status', e => {
+  if (e.detail.status === 'failed'){ const m = document.getElementById('msg'); m.style.display='block'; m.textContent='Sesi AR gagal dimulai. Pastikan izin kamera diberikan dan halaman dibuka lewat HTTPS (GitHub Pages).'; }
+});
+</script>
+</body>
+</html>
