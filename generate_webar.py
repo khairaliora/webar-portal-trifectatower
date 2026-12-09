@@ -9,8 +9,6 @@ GitHub Pages di folder `docs/`:
     docs/index.html      → viewer 3D interaktif + tombol "Lihat di Ruangan Anda"
                            (AR permukaan/markerless: Android = WebXR / Scene Viewer,
                             iPhone = Quick Look) memakai <model-viewer>
-    docs/ar-marker.html  → AR berbasis marker (AR.js + A-Frame, marker HIRO)
-    docs/marker.html     → halaman marker HIRO siap cetak / tampil di layar lain
     docs/portal_A1-A2.glb→ model 3D (beton transparan + tulangan + label + dimensi)
     docs/data.json       → data yang dibaca dari Excel (untuk dicek)
     docs/.nojekyll       → agar GitHub Pages menyajikan file apa adanya
@@ -539,7 +537,7 @@ INDEX_HTML = r"""<!DOCTYPE html>
 </div>
 <div class="sheet">
   <div class="hd"><div class="badge">A1–A2</div>
-    <div><h2>K1 (As A-1 &amp; A-2) + B1A (As A, Grid 1–2)</h2><p>Lt.1 · ±0,00 s.d. +__HM__ · data: __SRC__</p></div></div>
+    <div><h2>K1 (As A-1 &amp; A-2) + B1A (As A, Grid 1–2)</h2><p>Lt.1 · ±0,00 s.d. +__HM__</p></div></div>
   <div class="grid">
     <div class="card"><small>Mutu beton</small><b>f'c __FC__ MPa</b></div>
     <div class="card"><small>Mutu baja</small><b>fy __FY__ MPa</b><span>BjTS __FY__ (ulir)</span></div>
@@ -549,8 +547,6 @@ INDEX_HTML = r"""<!DOCTYPE html>
     <div class="card bl"><small>Sengkang balok</small><b>D__BDS__-__BST__/__BSL__</b><span>__BKT__ kaki sepanjang __BLT__ mm / lapangan</span></div>
   </div>
   <button class="btn dark" onclick="startAR()">&#x2B22; Lihat di Ruangan Anda (AR)</button>
-  <a class="btn light" href="ar-marker.html">&#x1F4F7; Mode Marker (AR.js · marker HIRO)</a>
-  <a class="btn light" href="marker.html">&#x1F5A8; Buka / cetak marker HIRO</a>
   <div id="msg"></div>
   <details><summary>Lihat detail lengkap</summary>
     <table>
@@ -584,7 +580,7 @@ function startAR(){
   const msg = document.getElementById('msg');
   if (mv.canActivateAR){ mv.activateAR(); return; }
   msg.style.display = 'block';
-  msg.innerHTML = 'AR permukaan belum didukung di perangkat/browser ini (umumnya laptop). Buka halaman ini di HP: <b>Android → Chrome</b> (ARCore/Google Play Services for AR) atau <b>iPhone → Safari</b>. Alternatif: <a href="ar-marker.html">Mode Marker</a>.';
+  msg.innerHTML = 'AR permukaan belum didukung di perangkat/browser ini (umumnya laptop). Buka halaman ini di HP: <b>Android → Chrome</b> (ARCore/Google Play Services for AR) atau <b>iPhone → Safari</b>.';
 }
 mv.addEventListener('ar-status', e => {
   if (e.detail.status === 'failed'){ const m = document.getElementById('msg'); m.style.display='block'; m.textContent='Sesi AR gagal dimulai. Pastikan izin kamera diberikan dan halaman dibuka lewat HTTPS (GitHub Pages).'; }
@@ -739,15 +735,6 @@ def main():
           "__BDS__": B["ds"], "__BST__": B["sT"], "__BSL__": B["sL"], "__BKT__": B["kT"], "__BLT__": B["Lt"], "__ROWS__": rows_html}
     open(os.path.join(args.out, "index.html"), "w", encoding="utf-8").write(fill(INDEX_HTML, mp))
 
-    marker_scale = round(1.6 / width_m, 3)   # lebar model ≈ 1,6 × lebar marker (bisa diubah dengan tombol +/−)
-    height_m = D["H"] * args.scale / 1000.0
-    open(os.path.join(args.out, "ar-marker.html"), "w", encoding="utf-8").write(
-        fill(MARKER_AR_HTML, {"__GLB__": glb_name, "__S__": marker_scale, "__HH__": round(height_m, 4),
-                              "__W__": round(width_m, 3)}))
-    hiro_local = os.path.join(args.out, "hiro.png")
-    hiro_src = "hiro.png" if try_download(HIRO_URLS, hiro_local) else HIRO_URLS[0]
-    open(os.path.join(args.out, "marker.html"), "w", encoding="utf-8").write(fill(MARKER_PAGE_HTML, {"__HIRO__": hiro_src}))
-
     json.dump({"proyeksi": {"kolom": ["As A-1", "As A-2"], "balok": "As A, Grid 1–2 (B1 tipe B1A)", "lantai": "Lt.1 (±0,00 – +4,00 m)"},
                "sumber": src, "data": D, "model": {"scale": args.scale, "lebar_model_m": round(width_m, 3), **info}},
               open(os.path.join(args.out, "data.json"), "w", encoding="utf-8"), indent=2, ensure_ascii=False)
@@ -756,7 +743,7 @@ def main():
     print("  Sumber data :", src["file"] or "nilai cadangan", "/", src["sheet"])
     print("  K1  : %d×%d, %dD%d, hoop D%d-%d/%d" % (K["b"], K["b"], K["nt"], K["db"], K["dh"], K["sLo"], K["sL"]))
     print("  B1A : %d×%d, L=%d, tump %dD%d/%dD%d, sengkang D%d-%d/%d" % (B["bw"], B["h"], B["L"], B["nTT"], B["db"], B["nB"], B["db"], B["ds"], B["sT"], B["sL"]))
-    print("  Model GLB: lebar ±%.2f m pada skala %g; marker HIRO: %s" % (width_m, args.scale, "lokal (hiro.png)" if hiro_src == "hiro.png" else "tautan online"))
+    print("  Model GLB: lebar ±%.2f m pada skala %g" % (width_m, args.scale))
 
 
 if __name__ == "__main__":
