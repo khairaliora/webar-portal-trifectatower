@@ -558,7 +558,6 @@ INDEX_HTML = r"""<!DOCTYPE html>
       __ROWS__
     </table>
   </details>
-  <p class="note">Beton ditampilkan transparan agar tulangan terlihat. Model = 1 tingkat (±0,00 – +4,00 m): kolom menerus ke atas &amp; ke pile cap, tulangan balok menembus kolom As A-2 ke bentang berikut (dipotong untuk visualisasi). Tombol chip menyembunyikan/menampilkan kelompok objek.</p>
 </div>
 <script>
 const mv = document.getElementById('mv');
@@ -607,18 +606,28 @@ MARKER_AR_HTML = r"""<!DOCTYPE html>
   body{margin:0;overflow:hidden;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif}
   #hud{position:fixed;left:10px;right:10px;top:10px;z-index:10;background:#1a1a2ee6;color:#fff;border-radius:14px;padding:10px 14px;font-size:14px}
   #hud b{display:block;font-size:15.5px} #hud a{color:#9cc3ff}
+  #ctl{position:fixed;left:10px;right:10px;bottom:70px;z-index:10;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  #ctl button{border:0;border-radius:999px;padding:10px 14px;font-weight:700;font-size:14px;background:#fff;color:#1a1a2e;box-shadow:0 2px 8px #0004}
+  #ctl button.on{background:#1a1a2e;color:#fff}
   #found{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:10;background:#fff;color:#1a1a2e;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;box-shadow:0 2px 10px #0004}
 </style>
 </head>
 <body>
 <div id="hud"><b>Portal K1 – B1A – K1 · As A, Grid 1–2</b>
-  Arahkan kamera ke <b style="display:inline">marker HIRO</b> (<a href="marker.html">buka marker</a>) dari jarak 30–60 cm, cahaya terang. · <a href="index.html">Kembali ke 3D</a></div>
+  Arahkan kamera ke <b style="display:inline">marker HIRO</b> (<a href="marker.html">buka marker</a>) dari jarak 30–60 cm. Pilih posisi marker di tombol bawah, lalu lihat dari samping/serong. · <a href="index.html">Kembali ke 3D</a></div>
+<div id="ctl">
+  <button id="bTegak" class="on">Marker di layar (tegak)</button>
+  <button id="bDatar">Marker di meja (datar)</button>
+  <button id="bMin">−</button><button id="bPlus">+</button>
+</div>
 <div id="found">Mencari marker HIRO…</div>
 <a-scene embedded vr-mode-ui="enabled: false" renderer="logarithmicDepthBuffer: true; antialias: true; alpha: true"
          arjs="sourceType: webcam; debugUIEnabled: false; trackingMethod: best; patternRatio: 0.5">
   <a-assets><a-asset-item id="portal" src="__GLB__"></a-asset-item></a-assets>
   <a-marker preset="hiro" smooth="true" smoothCount="8" smoothTolerance="0.01" smoothThreshold="5" emitevents="true" id="mk">
-    <a-entity gltf-model="#portal" scale="__S__ __S__ __S__" position="0 0 0" rotation="0 0 0"></a-entity>
+    <a-entity id="holder" position="0 0 0" rotation="-90 0 0">
+      <a-entity id="model" gltf-model="#portal" scale="__S__ __S__ __S__" position="0 0 0"></a-entity>
+    </a-entity>
   </a-marker>
   <a-entity camera></a-entity>
 </a-scene>
@@ -626,7 +635,26 @@ MARKER_AR_HTML = r"""<!DOCTYPE html>
   const mk = document.getElementById('mk'), f = document.getElementById('found');
   mk.addEventListener('markerFound', () => { f.textContent = 'Marker terdeteksi ✓'; f.style.background = '#d8f5dd'; });
   mk.addEventListener('markerLost', () => { f.textContent = 'Mencari marker HIRO…'; f.style.background = '#fff'; });
-  window.addEventListener('arjs-video-loaded', () => {}, {once:true});
+  // Model: lebar __W__ m pada skala dasar; tinggi __HH__ m. 1 satuan = lebar marker.
+  const S0 = __S__, HH = __HH__;
+  let k = 1, mode = 'tegak';
+  const holder = document.getElementById('holder'), model = document.getElementById('model');
+  function apply(){
+    const s = S0 * k, h = HH * s;
+    model.setAttribute('scale', s + ' ' + s + ' ' + s);
+    if (mode === 'tegak'){   // marker di layar tegak: kolom berdiri searah atas-layar
+      holder.setAttribute('rotation', '-90 0 0'); holder.setAttribute('position', '0 0 ' + (h / 2));
+    } else {                 // marker datar di meja: kolom berdiri ke atas
+      holder.setAttribute('rotation', '0 0 0'); holder.setAttribute('position', '0 0 0');
+    }
+    document.getElementById('bTegak').classList.toggle('on', mode === 'tegak');
+    document.getElementById('bDatar').classList.toggle('on', mode === 'datar');
+  }
+  document.getElementById('bTegak').onclick = () => { mode = 'tegak'; apply(); };
+  document.getElementById('bDatar').onclick = () => { mode = 'datar'; apply(); };
+  document.getElementById('bPlus').onclick = () => { k *= 1.25; apply(); };
+  document.getElementById('bMin').onclick = () => { k /= 1.25; apply(); };
+  document.querySelector('a-scene').addEventListener('loaded', apply);
   setTimeout(() => {
     if (!document.querySelector('video')) document.getElementById('hud').innerHTML +=
       '<br><b style="color:#ffb3b3">Kamera tidak aktif.</b> Izinkan akses kamera & buka lewat HTTPS. <a href="index.html">Pakai viewer 3D</a>.';
@@ -711,9 +739,11 @@ def main():
           "__BDS__": B["ds"], "__BST__": B["sT"], "__BSL__": B["sL"], "__BKT__": B["kT"], "__BLT__": B["Lt"], "__ROWS__": rows_html}
     open(os.path.join(args.out, "index.html"), "w", encoding="utf-8").write(fill(INDEX_HTML, mp))
 
-    marker_scale = round(2.4 / width_m, 3)   # lebar model ≈ 2,4 × lebar marker
+    marker_scale = round(1.6 / width_m, 3)   # lebar model ≈ 1,6 × lebar marker (bisa diubah dengan tombol +/−)
+    height_m = D["H"] * args.scale / 1000.0
     open(os.path.join(args.out, "ar-marker.html"), "w", encoding="utf-8").write(
-        fill(MARKER_AR_HTML, {"__GLB__": glb_name, "__S__": marker_scale}))
+        fill(MARKER_AR_HTML, {"__GLB__": glb_name, "__S__": marker_scale, "__HH__": round(height_m, 4),
+                              "__W__": round(width_m, 3)}))
     hiro_local = os.path.join(args.out, "hiro.png")
     hiro_src = "hiro.png" if try_download(HIRO_URLS, hiro_local) else HIRO_URLS[0]
     open(os.path.join(args.out, "marker.html"), "w", encoding="utf-8").write(fill(MARKER_PAGE_HTML, {"__HIRO__": hiro_src}))
