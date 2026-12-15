@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AR Marker HIRO · Struktur Lt. 1</title>
+<link rel="icon" href="data:,">
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aframe@1.4.2/dist/aframe-v1.4.2.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.5/aframe/build/aframe-ar.js"></script>
+<script>
+// Menaruh model tepat di tengah marker dan menyamakan ukurannya, apa pun satuan dan origin dari Blender.
+AFRAME.registerComponent('pas-di-marker', {
+  init(){
+    this.el.addEventListener('model-loaded', () => {
+      const T = AFRAME.THREE, C = window.CONFIG, obj = this.el.getObject3D('mesh');
+      const induk = obj.parent; induk.remove(obj);           // ukur tanpa pengaruh posisi marker
+      obj.updateMatrixWorld(true);
+      const kotak = new T.Box3().setFromObject(obj), u = kotak.getSize(new T.Vector3()), p = kotak.getCenter(new T.Vector3());
+      induk.add(obj);
+      const s = C.UKURAN_DI_MARKER / Math.max(u.x, u.y, u.z);
+      obj.position.x -= p.x; obj.position.y -= kotak.min.y; obj.position.z -= p.z;
+      this.el.object3D.scale.setScalar(s);
+      obj.traverse(n => { if (n.isMesh) for (const m of [].concat(n.material)){
+        const nama = (C.NAMA_LAPISAN[m.name] || m.name || '').toLowerCase();
+        if (!m.transparent && C.AWAL_TRANSPARAN.some(a => nama.includes(a))){ m.transparent = true; m.opacity = C.TINGKAT_TRANSPARAN; m.depthWrite = false; }
+      }});
+      window.modelSiap = true; status();
+    });
+    this.el.addEventListener('model-error', () => { window.modelGagal = true; status(); });
+  }
+});
+</script>
+<style>
+  body{margin:0;overflow:hidden;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+  #hud{position:fixed;left:10px;right:10px;top:10px;z-index:10;background:#1a1a2ee6;color:#fff;border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.5} #hud a{color:#9cc3ff}
+  #found{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:10;background:#fff;color:#1a1a2e;border-radius:12px;padding:10px 16px;font-weight:700;font-size:14px;max-width:90vw;text-align:center}
+</style>
+</head>
+<body>
+<div id="hud">Arahkan kamera ke marker HIRO dari jarak 30–60 cm. <a href="marker.html">Buka marker</a> · <a href="index.html">Kembali ke 3D</a></div>
+<div id="found" role="status">Memuat model…</div>
+<a-scene embedded vr-mode-ui="enabled: false" renderer="logarithmicDepthBuffer: true; antialias: true; alpha: true"
+  gltf-model="dracoDecoderPath: https://www.gstatic.com/draco/versioned/decoders/1.5.6/"
+  arjs="sourceType: webcam; debugUIEnabled: false; patternRatio: 0.5; cameraParametersUrl: camera_para.dat">
+  <a-marker id="mk" type="pattern" url="patt.hiro" smooth="true" smoothCount="8" smoothTolerance="0.01" smoothThreshold="5" emitevents="true">
+    <a-entity id="model" pas-di-marker></a-entity>
+  </a-marker>
+  <a-entity camera></a-entity>
+</a-scene>
+<script>
+  let terlihat = false;
+  function status(){
+    document.getElementById('found').textContent =
+      window.modelGagal ? `Model "${CONFIG.MODEL}" gagal dimuat. Cek nama file di config.js.` :
+      window.kameraGagal ? 'Kamera tidak aktif. Izinkan akses kamera, lalu muat ulang halaman.' :
+      !window.modelSiap ? 'Memuat model…' : terlihat ? 'Marker terdeteksi' : 'Mencari marker HIRO…';
+  }
+  const mk = document.getElementById('mk');
+  mk.addEventListener('markerFound', () => { terlihat = true; status(); });
+  mk.addEventListener('markerLost', () => { terlihat = false; status(); });
+  window.addEventListener('camera-error', () => { window.kameraGagal = true; status(); });
+  document.getElementById('model').setAttribute('gltf-model', `url(${CONFIG.MODEL})`);
+</script>
+</body>
+</html>
